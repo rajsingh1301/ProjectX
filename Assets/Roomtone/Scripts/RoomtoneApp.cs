@@ -64,6 +64,7 @@ namespace Roomtone
             _leftSpeaker = MakeSpeaker("Left speaker", new Vector3(-0.6f, 1.1f, 0.9f), new Color(1f, 0.55f, 0.2f));
             _rightSpeaker = MakeSpeaker("Right speaker", new Vector3(0.6f, 1.1f, 0.9f), new Color(1f, 0.35f, 0.45f));
             _seat = MakeSeat("Listening seat", new Vector3(0f, 1.1f, -0.15f));
+            LoadLayout();
 
             _pointer = RoomtoneMaterials.MakeLine(transform, "Pointer", 0.004f, new Color(1f, 1f, 1f, 0.6f));
             _pointer.positionCount = 2;
@@ -161,6 +162,7 @@ namespace Roomtone
             if (right.SecondaryDown)
             {
                 _alignMode = !_alignMode;
+                if (!_alignMode) SaveLayout();
                 RoomtonePlatform.Haptic(true, 0.4f, 40);
             }
 
@@ -182,6 +184,48 @@ namespace Roomtone
             Recalculate();
             UpdatePanelPose();
             UpdateHint();
+        }
+
+        // ---------- saved layout ----------
+
+        void LoadLayout()
+        {
+            if (!RoomtoneLayout.TryLoad(out var saved)) return;
+            _room.transform.position = saved.RoomPosition;
+            _room.transform.rotation = Quaternion.Euler(0f, saved.RoomYaw, 0f);
+            _room.Size = saved.RoomSize;
+            _leftSpeaker.transform.position = saved.LeftSpeaker;
+            _rightSpeaker.transform.position = saved.RightSpeaker;
+            _seat.transform.position = saved.Seat;
+            _treated = saved.Treated;
+            _room.Refresh();
+            KeepObjectsInside();
+            // The room was aligned last time, so start straight in edit mode.
+            _alignMode = false;
+        }
+
+        void SaveLayout()
+        {
+            new RoomtoneLayout
+            {
+                RoomPosition = _room.transform.position,
+                RoomYaw = _room.transform.eulerAngles.y,
+                RoomSize = _room.Size,
+                LeftSpeaker = _leftSpeaker.transform.position,
+                RightSpeaker = _rightSpeaker.transform.position,
+                Seat = _seat.transform.position,
+                Treated = _treated
+            }.Save();
+        }
+
+        void OnApplicationPause(bool paused)
+        {
+            if (paused && _room != null) SaveLayout();
+        }
+
+        void OnApplicationQuit()
+        {
+            if (_room != null) SaveLayout();
         }
 
         void UpdateAlign(RoomtoneXrRig.ControllerState right, RoomtoneXrRig.ControllerState left)
