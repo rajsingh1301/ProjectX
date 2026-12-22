@@ -90,9 +90,6 @@ Assets/Roomtone/Editor
 - Levels use distance only; surfaces reflect equally at all frequencies.
 - Second-order reflections and bass modes are not modelled yet.
 
-## AI use
-
-Built with AI assistance (Anthropic's Claude) for the PICO Space Program "Build with AI" competition.
 
 ## License
 
