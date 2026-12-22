@@ -28,6 +28,9 @@ normally find these points with a mirror and a friend, or skip the job altogethe
 - **Hear it:** press Y for a clap synthesised from the real reflection delays and levels plus a reverb
   tail at your room's RT60. Toggle panels and listen again.
 - **Echogram panel:** on your left wrist, every reflection sorted by arrival time, with a bar chart.
+- **Remembers your room:** the room alignment, speakers, seat and panel setting are saved when you leave
+  align mode and when the app closes, so next time Roomtone starts in edit mode with your layout in place.
+  Press B to re-align if you have redrawn the play area.
 
 ## Controls
 
@@ -73,6 +76,7 @@ Assets/Roomtone/Scripts
   RoomtoneXrRig.cs      head and controller tracking, Editor fallback controls
   RoomtonePlatform.cs   PICO SDK calls: passthrough (PXR_Manager) and haptics (PXR_Input)
   RoomtoneMaterials.cs  shared unlit materials, labels and lines
+  RoomtoneLayout.cs     saves and restores the room layout between sessions
   RoomtoneBootstrap.cs  starts the app in any scene
   Grabbable.cs          objects you can point at and move
 Assets/Roomtone/Editor
@@ -86,6 +90,9 @@ Assets/Roomtone/Editor
 - Levels use distance only; surfaces reflect equally at all frequencies.
 - Second-order reflections and bass modes are not modelled yet.
 
+## AI use
+
+Built with AI assistance (Anthropic's Claude) for the PICO Space Program "Build with AI" competition.
 
 ## License
 
